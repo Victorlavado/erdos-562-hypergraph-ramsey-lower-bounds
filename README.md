@@ -82,7 +82,7 @@ These were found the same night and kept to document the search. Each is valid.
 
 Each `.spec` file lists the generators: first a line `n k`, then one line per generator with a sign followed by the
 images of 0, 1, …, n−1. A sign of +1 means the generator preserves the colours; −1 means it swaps them.
-`SHA256SUMS` lists the hashes of every CSV.
+`SHA256SUMS` lists the hashes of every CSV; check them from the top folder with `sha256sum -c SHA256SUMS`.
 
 ## How to check it
 
@@ -129,8 +129,8 @@ For the 130-point file, the controls behave as expected:
 A second referee agent wrote a third C checker from scratch (not included here). It also reports 0 for both
 130-point files. It rejected 10 kinds of malformed file and detected planted sets and single flips.
 
-All of these programs were written by instances of the same model, Claude Opus 5.5. No human has checked the result
-by hand.
+All of these programs were written by Claude agents running in Claude Code (Claude Opus models). No human has checked
+the result by hand.
 
 ## How it was found
 
@@ -152,8 +152,9 @@ bash search/reproduce_130.sh
 ```
 
 Other scripts:
-- `search/reproduce_127.sh` rebuilds the 125-, 126- and 127-point colourings from `cert/125_K5_25_start`. Each step
-  has been reproduced bit for bit, but running the whole script at once needs more memory than our machine had.
+- `search/reproduce_127.sh` rebuilds the 125-, 126- and 127-point colourings from `cert/125_K5_25_start`. Our one
+  full run was stopped when other programs had filled the machine's memory, so each step was reproduced bit for bit
+  separately.
 - `search/r110.sh` rebuilds the 110-point colouring from scratch in a few seconds. It expects the binaries in `~/e562`:
   ```
   mkdir -p ~/e562
@@ -173,7 +174,7 @@ The arguments of `ls`, in order:
 
 ## Credits
 
-Victorlavado. The search, the witnesses and the checkers were produced with Claude Code (Claude Opus 5.5), as
+Victorlavado. The search, the witnesses and the checkers were produced with Claude Code (Claude Opus models), as
 described above.
 
 ## License
